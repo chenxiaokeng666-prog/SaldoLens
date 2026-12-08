@@ -100,6 +100,19 @@ Beiträge sind willkommen! GitHub-Issues, Pull Requests und Reviews werden auf E
 
 Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Ollama und Modelle sind nicht enthalten und behalten ihre eigenen Lizenzen.
 
-## English overview
+## English quickstart
 
-SaldoLens is a German-language, Windows-first personal finance dashboard. It imports two tested DKB current-account CSV formats into local SQLite. Run `py -3.14 app.py --init` once, then `py -3.14 app.py` and open [localhost:8765](http://localhost:8765). Optional AI suggestions use local Ollama. English contributions are welcome; never attach real financial data.
+SaldoLens is a German-language, Windows-first personal finance dashboard. The product UI stays German; contributor discussion can be English.
+
+**Requirements:** [Python 3.14](https://www.python.org/downloads/windows/) on Windows, a browser, and a private writable folder.
+
+```powershell
+py -3.14 app.py --init  # once: create an empty ledger (never on an existing install)
+py -3.14 app.py         # normal start
+```
+
+Then open [http://localhost:8765](http://localhost:8765). No extra Python packages are required for the default path. Supported input today is **DKB current-account CSV** (modern UTF-8 and legacy Windows-1252 Girokonto exports). Other banks and products are out of scope. Local Ollama is optional for AI suggestions only.
+
+For day-to-day product guidance, use the German sections above (Schnellstart, DKB-Import, Datenschutz). Contributor rules: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Safety:** Do not point SaldoLens at real banking data while contributing. Do not re-run `--init` against an existing ledger. Use only synthetic fixtures in tests and PRs.
